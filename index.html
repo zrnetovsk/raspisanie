@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Учебные планы и расписания — Zorin.Inc</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --primary: #6c63ff;
+    --primary-dark: #4b43d9;
+    --accent: #00c896;
+    --danger: #ff4c60;
+    --warning: #ffc947;
+    --print: #007bff;
+    --bg: #f0f2f8;
+    --card: rgba(255,255,255,0.9);
+    --text: #2f3640;
+  }
+
+  body.dark {
+    --bg: #121212;
+    --card: rgba(30,30,40,0.95);
+    --text: #e4e4e4;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, var(--bg), #dfe3ff);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.5s, color 0.3s;
+  }
+
+  header {
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    position: relative;
+  }
+
+  #themeToggle {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #themeToggle:hover {
+    background: rgba(255,255,255,0.35);
+  }
+
+  main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    padding: 30px;
+    transition: 0.3s;
+  }
+
+  h2 {
+    color: var(--primary-dark);
+    font-size: 20px;
+    border-left: 6px solid var(--primary);
+    padding-left: 10px;
+  }
+
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    background: white;
+  }
+
+  body.dark input, body.dark select {
+    background: #1e1e28;
+    border-color: #444;
+    color: #e4e4e4;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 5px rgba(108,99,255,0.4);
+    outline: none;
+  }
+
+  .btn {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.25s;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
+
+  .btn-primary { background: var(--primary); }
+  .btn-save { background: var(--accent); }
+  .btn-load { background: var(--warning); color: #333; }
+  .btn-edit { background: #ffcc33; color: #222; }
+  .btn-delete { background: var(--danger); }
+  .btn-print { background: var(--print); }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  th, td {
+    padding: 12px;
+    text-align: center;
+  }
+
+  th {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) {
+    background: #f3f6ff;
+  }
+
+  body.dark tr:nth-child(even) {
+    background: #1a1a25;
+  }
+
+  tr:hover {
+    background: rgba(108,99,255,0.1);
+  }
+
+  .filter-box {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .filter-box input {
+    flex: 1;
+  }
+
+  .note {
+    margin-top: 12px;
+    color: #666;
+    font-size: 14px;
+  }
+
+  body.dark .note { color: #aaa; }
+
+  footer {
+    text-align: center;
+    margin-top: auto;
+    padding: 15px;
+    font-size: 14px;
+    background: #111;
+    color: #ccc;
+    letter-spacing: 0.5px;
+  }
+
+  footer span {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  table tbody tr {
+    animation: fadeIn 0.3s ease;
+  }
+
+  @media (max-width: 650px) {
+    main { padding: 15px; }
+    table, th, td { font-size: 12px; }
+  }
+
+  @media print {
+    #themeToggle, .btn, .filter-box, header, footer {
+      display: none;
+    }
+    main {
+      box-shadow: none;
+      background: white;
+      width: 100%;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  Инструмент для создания и управления учебными планами и расписаниями
+  <button id="themeToggle" title="Переключить тему">🌙</button>
+</header>
+
+<main>
+  <h2>Добавить запись</h2>
+
+  <label>Преподаватель:</label>
+  <input id="teacherName" placeholder="Введите ФИО преподавателя">
+
+  <label>Группа:</label>
+  <input id="groupName" placeholder="Введите название группы (например, ИП-23)">
+
+  <label>Дисциплина:</label>
+  <input id="subjectName" placeholder="Введите дисциплину (например, Математика)">
+
+  <label>День недели:</label>
+  <select id="day">
+    <option>Понедельник</option><option>Вторник</option><option>Среда</option>
+    <option>Четверг</option><option>Пятница</option><option>Суббота</option>
+  </select>
+
+  <label>Время:</label>
+  <input id="time" placeholder="Например, 10:00 - 11:30">
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="addSchedule()">➕ Добавить</button>
+    <button class="btn btn-save" onclick="saveToFile()">💾 Сохранить</button>
+    <button class="btn btn-load" onclick="loadFromFile()">📂 Загрузить</button>
+    <button class="btn btn-print" onclick="printSchedule()">🖨 Печать</button>
+  </div>
+
+  <input type="file" id="fileInput" accept=".json" style="display:none">
+
+  <h2>Расписание</h2>
+
+  <div class="filter-box">
+    <input id="filterTeacher" placeholder="Фильтр по преподавателю" oninput="applyFilter()">
+    <input id="filterGroup" placeholder="Фильтр по группе" oninput="applyFilter()">
+    <button class="btn btn-primary" onclick="clearFilter()">Сбросить</button>
+  </div>
+
+  <table id="scheduleTable">
+    <thead>
+      <tr>
+        <th>Группа</th><th>Дисциплина</th><th>Преподаватель</th><th>День</th><th>Время</th><th>Действия</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <p class="note">✨ Добавляйте, редактируйте, фильтруйте, сохраняйте и печатайте расписание. Интерфейс адаптирован под любые устройства.</p>
+</main>
+
+<footer>
+  © 2025 <span>Zorin.Inc</span> — Все права защищены.  
+  📧 <a href="mailto:zorin@zrnet.com">zorin@zrnet.com</a>
+</footer>
+
+<script>
+let schedule = [];
+let editIndex = null;
+
+function addSchedule() {
+  const teacher = teacherName.value.trim();
+  const group = groupName.value.trim();
+  const subject = subjectName.value.trim();
+  const day = daySelect.value;
+  const time = timeInput.value.trim();
+
+  if (!teacher || !group || !subject || !time) return alert("Заполните все поля!");
+  const item = { teacher, group, subject, day, time };
+
+  if (editIndex !== null) {
+    schedule[editIndex] = item;
+    editIndex = null;
+  } else {
+    schedule.push(item);
+  }
+  renderTable();
+  clearForm();
+}
+
+function renderTable(list = schedule) {
+  const tbody = document.querySelector("#scheduleTable tbody");
+  tbody.innerHTML = "";
+  list.forEach((row, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${row.group}</td><td>${row.subject}</td><td>${row.teacher}</td>
+      <td>${row.day}</td><td>${row.time}</td>
+      <td>
+        <button class="btn btn-edit" onclick="editRow(${i})">✏️</button>
+        <button class="btn btn-delete" onclick="deleteRow(${i})">🗑️</button>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function clearForm() {
+  teacherName.value = groupName.value = subjectName.value = timeInput.value = "";
+}
+
+function editRow(i) {
+  const row = schedule[i];
+  teacherName.value = row.teacher;
+  groupName.value = row.group;
+  subjectName.value = row.subject;
+  daySelect.value = row.day;
+  timeInput.value = row.time;
+  editIndex = i;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function deleteRow(i) {
+  if (confirm("Удалить запись?")) { schedule.splice(i,1); renderTable(); }
+}
+
+function saveToFile() {
+  if (schedule.length===0) return alert("Нет данных для сохранения!");
+  const blob = new Blob([JSON.stringify(schedule,null,2)],{type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href=url; a.download="расписание.json"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function loadFromFile() {
+  fileInput.click();
+  fileInput.onchange = ()=>{
+    const file = fileInput.files[0];
+    if(!file)return;
+    const reader=new FileReader();
+    reader.onload=e=>{
+      try{schedule=JSON.parse(e.target.result);renderTable();alert("Расписание загружено!");}
+      catch{alert("Ошибка формата файла.");}
+    };
+    reader.readAsText(file);
+  };
+}
+
+function printSchedule() {
+  if (schedule.length === 0) return alert("Нет данных для печати!");
+  window.print();
+}
+
+function applyFilter() {
+  const t = filterTeacher.value.toLowerCase();
+  const g = filterGroup.value.toLowerCase();
+  const filtered = schedule.filter(s=>s.teacher.toLowerCase().includes(t)&&s.group.toLowerCase().includes(g));
+  renderTable(filtered);
+}
+
+function clearFilter() {
+  filterTeacher.value = filterGroup.value = "";
+  renderTable();
+}
+
+// 🌙 Переключение темы
+const themeToggle = document.getElementById("themeToggle");
+themeToggle.onclick = () => {
+  document.body.classList.toggle("dark");
+  themeToggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+};
+
+// Быстрые ссылки
+const teacherName=document.getElementById("teacherName");
+const groupName=document.getElementById("groupName");
+const subjectName=document.getElementById("subjectName");
+const daySelect=document.getElementById("day");
+const timeInput=document.getElementById("time");
+</script>
+
+</body>
+</html>
